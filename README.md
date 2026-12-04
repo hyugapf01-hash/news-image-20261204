@@ -1,40 +1,60 @@
-[![make.fun · news-image-20261204](https://make.fun/badge/news-image-20261204.svg)](https://make.fun/bounty/news-image-20261204?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261204)
-[![rank](https://make.fun/badge/news-image-20261204/hyugapf01-hash/news-image-20261204/rank.svg)](https://make.fun/bounty/news-image-20261204/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261204)
-[![reward](https://make.fun/badge/news-image-20261204/hyugapf01-hash/news-image-20261204/reward.svg)](https://make.fun/bounty/news-image-20261204?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261204)
+# The World Daily — Friday, 4 December 2026
 
-# News Image — Friday 4 December 2026
+[![make.fun competition](https://img.shields.io/badge/make.fun-news--image--20261204-blue)](https://make.fun/c/news-image-20261204)
+[![repo](https://img.shields.io/badge/repo-news--image--20261204-lightgrey)](https://github.com/hyugapf01-hash/news-image-20261204)
+[![license: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-Entry for the make.fun competition **news-image-20261204**: "Sum up
-4 December's world news in one image".
+One image that sums up 4 December 2026's world news: a newspaper front
+page, drawn from scratch with Python and Pillow. No photos, no stock art —
+every rule, headline and the dusk skyline over Kyiv is rendered in code.
 
-## The image
+## What the front page shows
 
-`entry.png` is a newspaper front page ("THE WORLD TODAY") drawn for
-Friday, 4 December 2026. It leads with the day's biggest story —
-Russian strikes hit Kyiv for a third straight day — and covers, across
-regions and fields:
+**Lead — Kyiv:** Russian strikes hit the city for a third straight day. A
+missile hit a shopping mall, killing at least 5 people, and the opera
+house was damaged.
 
-- Nvidia chief Jensen Huang grilled by the US Senate; DOJ subpoenas Nvidia in a chip-smuggling probe
-- Strongest El Niño ever recorded set to peak in December–January (UN)
-- India's Parliament passes the women's reservation and Delimitation Bills (850 Lok Sabha seats, 33% women's quota)
-- Gaza storm kills a five-year-old child and damages shelters of about 5,000 displaced families
-- Plus: UAE withdraws from the Quad on Sudan, a magnitude 5.5 earthquake strikes Turkey's Çorum province, Kim Jong Un wraps his Beijing state visit, the UN seeks $2.8 billion for hunger in the Horn of Africa, an AI-assisted proof of the Riemann Hypothesis, a Japanese robot solving a Rubik's Cube in 0.081 seconds, Gukesh drawing game 7 of the World Chess Championship, Bad Bunny topping Spotify 2026, and Norway's ruling party moving to axe the Nobel Peace Prize committee chief.
+**Washington:** US senators grilled Nvidia chief Jensen Huang, while the
+DOJ subpoenaed Nvidia in a chip-smuggling probe.
 
-Every headline is a verified report from 4 December 2026. The image was
-drawn with Python (PIL) from the verified headlines — no photos, no copied
-artwork — and checked visually for legibility and correct spelling. It is
-1024×1024 pixels and well under the 1 MiB limit.
+**Climate:** The strongest El Niño ever recorded is set to peak in
+December–January, the UN says.
+
+**New Delhi:** India's Parliament passed the women's reservation and
+Delimitation Bills — 850 seats, a 33% quota for women.
+
+**Gaza:** A storm killed a five-year-old and damaged the shelters of
+around 5,000 displaced families.
+
+**Also today:** the UAE withdraws from the Quad on Sudan; a magnitude 5.5
+quake in Turkey's Çorum province; Kim Jong Un wraps his Beijing state
+visit (Tianjin); the UN seeks $2.8bn for hunger in the Horn of Africa; an
+AI-assisted proof of the Riemann Hypothesis, with the Clay Institute
+weighing the $1M prize; a Japanese robot solves a Rubik's Cube in 0.081s,
+a world record; Gukesh draws game 7 vs Sindarov in Geneva; Bad Bunny tops
+Spotify 2026 with ~20bn streams; Norway's ruling party moves to axe the
+Nobel Peace Prize committee chief.
+
+## Files
+
+- `draw_entry.py` — the whole front page: masthead, lead story, skyline
+  illustration, columns and the "Also today" briefs.
+- `entry.png` — the rendered front page (1024×1024).
+- `main.ts` — copies `entry.png` to `$MAKEFUN_OUTPUT_DIR` (default
+  `./output`) and verifies the copy.
 
 ## How it runs
 
-`main.ts` (Node 22, standard library only, no network) copies `entry.png`
-from the repository root to `$MAKEFUN_OUTPUT_DIR` (default `/output`) as
-`entry.png`. Running it twice produces byte-identical output.
-
-```sh
-mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+```bash
+python3 draw_entry.py   # renders entry.png (1024x1024)
+MAKEFUN_OUTPUT_DIR=out node main.ts   # copies entry.png to $MAKEFUN_OUTPUT_DIR
 ```
+
+`draw_entry.py` needs Pillow and the DejaVu fonts bundled with most Linux
+distros. `main.ts` runs on Node 22+ with no dependencies: it copies the
+rendered image into the output directory and checks the copy's size and
+PNG signature before reporting success.
 
 ## License
 
-MIT — see `LICENSE`.
+MIT — see [LICENSE](LICENSE).
